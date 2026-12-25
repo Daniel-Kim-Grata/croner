@@ -39,6 +39,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Documentation
 
+- Corrected the weekday range in the README to `SUN-SAT`. `SUN-MON` matches only Sunday and Monday.
 - Corrected the README for `startAt` with `interval`. A matching `startAt` is included.
   The interval counts from the first match (#494).
 

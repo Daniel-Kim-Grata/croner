@@ -62,6 +62,7 @@ const same: [string, string][] = [
   ["0 0 * * SUN", "0 0 * * 0"],
   ["0 0 * * sun", "0 0 * * 0"],
   ["0 0 * * Mon", "0 0 * * 1"],
+  ["0 0 * * SUN-SAT", "0 0 * * 0-6"],
   ["0 0 * * MON-FRI", "0 0 * * 1-5"],
   ["0 0 * * mon-fri/2", "0 0 * * 1-5/2"],
   ["0 0 * * MON-SUN", "0 0 * * 1-7"],
@@ -96,6 +97,7 @@ for (const [named, numbers] of same) {
 
 test("day names with alternativeWeekdays", () => {
   assertEquals(runs("0 0 * * SUN", true), runs("0 0 * * 1", true));
+  assertEquals(runs("0 0 * * SUN-SAT", true), runs("0 0 * * 1-7", true));
   assertEquals(runs("0 0 * * MON-FRI", true), runs("0 0 * * 2-6", true));
   assertEquals(runs("0 0 * * FRIL", true), runs("0 0 * * 6L", true));
   assertEquals(runs("0 0 * * SAT#2", true), runs("0 0 * * 7#2", true));
