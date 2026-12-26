@@ -58,8 +58,9 @@ interface CronOptions<T = undefined> {
   interval?: number;
 
   /**
-   * If true, prevents the job from running if the previous execution is still in progress.
-   * If a function is provided, it will be called if the job is blocked.
+   * Set to `true` or a callback to skip scheduled runs while the job is busy.
+   * The callback receives the job for each run skipped this way.
+   * Manual calls to `trigger()` can still overlap.
    * @default false
    */
   protect?: boolean | ProtectCallbackFn;

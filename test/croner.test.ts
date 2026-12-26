@@ -1228,6 +1228,23 @@ test("isBusy() stays true until all overlapping runs have finished", async funct
   assertEquals([busyWhileFirstRuns, job.isBusy()], [true, false]);
 });
 
+test("Manual trigger() calls can overlap when protect is a callback", async function () {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => release = resolve);
+  let calls = 0;
+  const job = new Cron("* * * * *", { paused: true, protect: () => {} }, async () => {
+    calls++;
+    await held;
+  });
+  const first = job.trigger();
+  const second = job.trigger();
+  const started = calls;
+  release();
+  await Promise.all([first, second]);
+  job.stop();
+  assertEquals(started, 2);
+});
+
 test(
   "Overrun protection still blocks a scheduled run after a shorter overlapping run ends",
   async function () {

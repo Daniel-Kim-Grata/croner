@@ -49,6 +49,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Corrected the README for `startAt` with `interval`. A matching `startAt` is included.
   The interval counts from the first match (#494).
+- Clarified that `protect` skips scheduled runs while the job is busy. Manual calls to
+  `trigger()` can still overlap.
 
 ## [11.2.1] - 2026-12-24
 
